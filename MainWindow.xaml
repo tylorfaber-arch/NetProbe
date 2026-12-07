@@ -13,7 +13,7 @@
             <TextBlock Text="{Binding Key}" Style="{StaticResource SevText}" Opacity="0.6" />
         </DataTemplate>
 
-        <!-- Timeline row: tinted status icon on a thin connector, title + badge, muted detail below -->
+        <!-- Timeline row: tinted status icon on a thin connector, title, muted detail below -->
         <ControlTemplate x:Key="TimelineRail" TargetType="ContentControl">
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="40" /><ColumnDefinition /></Grid.ColumnDefinitions>
@@ -32,17 +32,11 @@
                 <ContentPresenter Grid.Column="1" Margin="4,0,0,18" />
             </Grid>
         </ControlTemplate>
-        <DataTemplate x:Key="BadgePill">
-            <Border Style="{StaticResource SevTint}" CornerRadius="9" Padding="8,1" Margin="10,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Badge}" FontSize="11" FontWeight="SemiBold" Style="{StaticResource SevText}" />
-            </Border>
-        </DataTemplate>
         <DataTemplate x:Key="TestRow">
             <ContentControl Template="{StaticResource TimelineRail}" Focusable="False">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource BadgePill}" />
                     </StackPanel>
                     <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" Margin="0,3,0,0" />
                 </StackPanel>
@@ -53,7 +47,6 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                         <TextBlock Text="{Binding Check}" FontWeight="SemiBold" />
-                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource BadgePill}" />
                     </StackPanel>
                     <TextBlock Text="{Binding Result}" TextWrapping="Wrap" Margin="0,4,0,0" />
                     <TextBlock Text="{Binding Explain}" Style="{StaticResource Muted}" Margin="0,2,0,0" />
@@ -99,7 +92,7 @@
                 </Button>
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <Border x:Name="AdminBadge" CornerRadius="10" Padding="10,3" Margin="0,0,8,0" VerticalAlignment="Center">
+                <Border x:Name="AdminBadge" Visibility="Collapsed" CornerRadius="10" Padding="10,3" Margin="0,0,8,0" VerticalAlignment="Center">
                     <TextBlock x:Name="AdminText" FontSize="12" FontWeight="SemiBold" />
                 </Border>
                 <Button x:Name="ElevateButton" Content="Restart as Admin" Click="Elevate_Click" Margin="0,0,8,0" />
@@ -159,7 +152,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <Border x:Name="LinkBar" Style="{StaticResource StatusDot}" Background="{StaticResource NeutralBrush}" />
+                                <Border x:Name="LinkBar" Style="{StaticResource StatusDot}" Visibility="Collapsed" />
                                 <TextBlock Text="Link" Style="{StaticResource CardTitle}" />
                             </StackPanel>
                             <TextBlock x:Name="LinkBig" Text="-" Style="{StaticResource CardBig}" />
@@ -170,7 +163,7 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <Border x:Name="NetBar" Style="{StaticResource StatusDot}" Background="{StaticResource NeutralBrush}" />
+                                <Border x:Name="NetBar" Style="{StaticResource StatusDot}" Visibility="Collapsed" />
                                 <TextBlock Text="IP / DHCP" Style="{StaticResource CardTitle}" />
                             </StackPanel>
                             <TextBlock x:Name="NetBig" Text="-" Style="{StaticResource CardBig}" />
@@ -182,7 +175,7 @@
                         <Grid>
                             <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal">
-                                <Border x:Name="SwBar" Style="{StaticResource StatusDot}" Background="{StaticResource NeutralBrush}" />
+                                <Border x:Name="SwBar" Style="{StaticResource StatusDot}" Visibility="Collapsed" />
                                 <TextBlock Text="Switch port" Style="{StaticResource CardTitle}" />
                             </StackPanel>
                             <TextBlock Grid.Row="1" x:Name="SwBig" Text="Not discovered" Style="{StaticResource CardBig}" />
@@ -198,7 +191,7 @@
                         <Grid>
                             <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                             <StackPanel Orientation="Horizontal">
-                                <Border x:Name="InetBar" Style="{StaticResource StatusDot}" Background="{StaticResource NeutralBrush}" />
+                                <Border x:Name="InetBar" Style="{StaticResource StatusDot}" Visibility="Collapsed" />
                                 <TextBlock Text="Internet" Style="{StaticResource CardTitle}" />
                             </StackPanel>
                             <TextBlock Grid.Row="1" x:Name="InetBig" Text="Not tested" Style="{StaticResource CardBig}" />
@@ -515,7 +508,7 @@
                         <StackPanel>
                             <TextBlock Text="Updates" Style="{StaticResource CardTitle}" />
                             <TextBlock Opacity="0.65" TextWrapping="Wrap" Margin="0,0,0,10"
-                                       Text="NetProbe can check GitHub Releases for a newer version on launch and offer to install it. Enter the repository as owner/name (e.g. yourname/NetProbe). Leave empty to turn update checks off." />
+                                       Text="NetProbe checks for a newer version and offers to install it. Updates come from this GitHub repository. Leave it empty to turn update checks off." />
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="120" /><ColumnDefinition /></Grid.ColumnDefinitions>
                                 <TextBlock Text="GitHub repo" VerticalAlignment="Center" />

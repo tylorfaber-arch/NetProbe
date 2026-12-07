@@ -49,11 +49,11 @@ public static class ReportWriter
 <style>
 body{font-family:Segoe UI,Arial,sans-serif;color:#1b1f24;margin:32px;font-size:13px}
 h1{font-size:22px;margin:0 0 4px} .sub{color:#5b6470;margin-bottom:20px}
-h2{font-size:15px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #0067c0;color:#0067c0}
+h2{font-size:15px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid #e3e6ea}
 table{border-collapse:collapse;width:100%} td,th{padding:5px 8px;border-bottom:1px solid #e3e6ea;text-align:left;vertical-align:top}
 th{background:#f3f5f8;font-weight:600} td.k{width:200px;color:#5b6470}
 .cards{display:flex;gap:12px;margin:8px 0 4px}.card{flex:1;border:1px solid #e3e6ea;border-radius:8px;padding:10px 12px;border-left:5px solid #9aa3ad}
-.card b{display:block;font-size:11px;color:#5b6470;text-transform:uppercase;letter-spacing:.04em}.card span{font-size:16px;font-weight:600}
+.card b{display:block;font-size:12px;font-weight:normal;color:#5b6470}.card span{font-size:16px;font-weight:600}
 .pass{color:#107c10}.fail{color:#c42b1c}.warn{color:#9d5d00}.c-pass{border-left-color:#107c10}.c-fail{border-left-color:#c42b1c}.c-warn{border-left-color:#9d5d00}
 .muted{color:#8a929c}
 </style></head><body>
@@ -70,9 +70,9 @@ th{background:#f3f5f8;font-weight:600} td.k{width:200px;color:#5b6470}
         sb.Append("<div class=cards>");
         Card(sb, "Link", link == "Up" ? $"Up {r.Adapter.GetValueOrDefault("Link speed")}" : link, link == "Up" ? "pass" : "fail");
         Card(sb, "IP address", r.Adapter.GetValueOrDefault("IPv4 address", "none").Split(' ')[0], r.Adapter.ContainsKey("WARNING") ? "fail" : r.Adapter.ContainsKey("IPv4 address") ? "pass" : "warn");
-        Card(sb, "Switch / port", sw != null ? $"{sw.GetValueOrDefault("Switch Name", sw.GetValueOrDefault("Chassis ID"))} {sw.GetValueOrDefault("Port ID")}" : "not discovered", sw != null ? "pass" : "warn");
-        Card(sb, "VLAN", sw?.GetValueOrDefault("VLAN (native/untagged)") ?? "-", sw?.ContainsKey("VLAN (native/untagged)") == true ? "pass" : "warn");
-        Card(sb, "Tests", r.Tests.Count == 0 ? "not run" : fails == 0 ? "all passed" : $"{fails} failed", r.Tests.Count == 0 ? "warn" : fails == 0 ? "pass" : "fail");
+        Card(sb, "Switch / port", sw != null ? $"{sw.GetValueOrDefault("Switch Name", sw.GetValueOrDefault("Chassis ID"))} {sw.GetValueOrDefault("Port ID")}" : "not discovered", sw != null ? "pass" : "none");
+        Card(sb, "VLAN", sw?.GetValueOrDefault("VLAN (native/untagged)") ?? "-", sw?.ContainsKey("VLAN (native/untagged)") == true ? "pass" : "none");
+        Card(sb, "Tests", r.Tests.Count == 0 ? "not run" : fails == 0 ? "all passed" : $"{fails} failed", r.Tests.Count == 0 ? "none" : fails == 0 ? "pass" : "fail");
         sb.Append("</div>");
 
         Section(sb, "Link / IP", r.Adapter);

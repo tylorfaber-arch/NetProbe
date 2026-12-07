@@ -48,9 +48,11 @@ public partial class MainWindow : Window
         _monitor.Updated += () => Dispatcher.BeginInvoke(OnLatency);
         _monitor.Start();
 
-        AdminBadge.Background = App.IsAdmin ? B("PassTint") : B("WarnTint");
-        AdminText.Foreground = App.IsAdmin ? B("PassBrush") : B("WarnBrush");
-        AdminText.Text = App.IsAdmin ? "Administrator" : "Limited mode";
+        // only flag the limited case: it is the one that changes what NetProbe can do
+        AdminBadge.Visibility = App.IsAdmin ? Visibility.Collapsed : Visibility.Visible;
+        AdminBadge.Background = B("WarnTint");
+        AdminText.Foreground = B("WarnBrush");
+        AdminText.Text = "Limited mode";
         ElevateButton.Visibility = App.IsAdmin ? Visibility.Collapsed : Visibility.Visible;
 
         // settings -> controls
@@ -240,7 +242,12 @@ public partial class MainWindow : Window
 
     // ================================================================== dashboard
 
-    private void SetBar(Border bar, string key) => bar.Background = B(key);
+    // a status dot shows only when there is a result behind it; "no data yet" shows no dot
+    private void SetBar(Border bar, string key)
+    {
+        bar.Background = B(key);
+        bar.Visibility = key == "NeutralBrush" ? Visibility.Collapsed : Visibility.Visible;
+    }
 
     private void UpdateDashboard()
     {
@@ -270,7 +277,7 @@ public partial class MainWindow : Window
 
         // IP / DHCP
         lines.Clear();
-        if (!s.IsUp) { SetBar(NetBar, "NeutralBrush"); NetBig.Text = "-"; }
+        if (!s.IsUp) { SetBar(NetBar, "NeutralBrush"); NetBig.Text = "No address"; lines.Add("Needs a link first."); }
         else if (s.IPv4.Count == 0 || s.Apipa)
         {
             SetBar(NetBar, "FailBrush");
@@ -403,7 +410,8 @@ public partial class MainWindow : Window
         static string Short(LatencyMonitor.Series s)
         {
             var a = s.Snapshot();
-            if (string.IsNullOrEmpty(s.Target) || a.Length == 0) return "-";
+            if (string.IsNullOrEmpty(s.Target)) return "not set";
+            if (a.Length == 0) return "waiting";
             var last = a[^1];
             var loss = 100.0 * a.Count(x => x == null) / a.Length;
             return (last is { } v ? $"{v:0} ms" : "timeout") + $" ({loss:0}% loss)";
