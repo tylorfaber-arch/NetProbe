@@ -52,9 +52,9 @@ h1{font-size:22px;margin:0 0 4px} .sub{color:#5b6470;margin-bottom:20px}
 h2{font-size:15px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid #e3e6ea}
 table{border-collapse:collapse;width:100%} td,th{padding:5px 8px;border-bottom:1px solid #e3e6ea;text-align:left;vertical-align:top}
 th{background:#f3f5f8;font-weight:600} td.k{width:200px;color:#5b6470}
-.cards{display:flex;gap:12px;margin:8px 0 4px}.card{flex:1;border:1px solid #e3e6ea;border-radius:8px;padding:10px 12px;border-left:5px solid #9aa3ad}
+.cards{display:flex;gap:12px;margin:8px 0 4px}.card{flex:1;border:1px solid #e3e6ea;border-radius:8px;padding:10px 12px}
 .card b{display:block;font-size:12px;font-weight:normal;color:#5b6470}.card span{font-size:16px;font-weight:600}
-.pass{color:#107c10}.fail{color:#c42b1c}.warn{color:#9d5d00}.c-pass{border-left-color:#107c10}.c-fail{border-left-color:#c42b1c}.c-warn{border-left-color:#9d5d00}
+.pass{color:#107c10}.fail{color:#c42b1c}.warn{color:#9d5d00}.c-pass span{color:#107c10}.c-fail span{color:#c42b1c}.c-warn span{color:#9d5d00}
 .muted{color:#8a929c}
 </style></head><body>
 """);
